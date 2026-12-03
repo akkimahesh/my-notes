@@ -1,0 +1,31 @@
+Database world	        Programming world
+==============          =================
+pgAdmin / DBeaver	IDE (VS Code, PyCharm)
+PostgreSQL	        Runtime / Engine (Python interpreter + storage)
+SQL	                Code / Language (Python)
+Tables & Rows (Data)	Files / Variables / State
+
+mysql is a software, sql is language to query the relational data.
+
+Commnands
+=========
+INSERT INTO
+UPDATE
+DELETE
+SELECT
+CREATE
+ALTER
+DROP
+WHERE
+ORDER BY
+GROUP BY
+
+
+constraints
+===========
+NOT NULL
+UNIQUE
+PRIMARY KEY
+FOREIGN KEY
+CHECK
+DEFAULT

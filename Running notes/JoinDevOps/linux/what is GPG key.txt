@@ -1,0 +1,16 @@
+1. **GPG (GNU Privacy Guard)** is used to verify the authenticity and integrity of downloaded software.
+2. **Private key:** Software publisher uses it to digitally sign repository metadata.
+3. **Public key:** Linux uses it to verify the publisher's signature.
+4. `sudo apt install docker.io` → Uses Ubuntu's already trusted GPG keys; no manual configuration needed.
+5. `sudo apt install docker-ce` → Uses Docker's repository; you must configure Docker's public GPG key first.
+
+
+1\. **GPG Key** ante Linux lo download chesina software original source nunchi vachinda, madhyalo evaraina modify chesara leda ani verify cheyadaniki use chestaru.
+
+2\. **Private Key:** Software company (Docker lanti vendor) tana software repository ni digitally sign cheyadaniki use chestundi.
+
+3\. **Public Key:** Linux system aa digital signature correct ga undo ledo verify cheyadaniki use chestundi.
+
+4\. `sudo apt install docker.io` → Ubuntu repository nunchi install avutundi. Ubuntu GPG keys already system lo untayi.
+
+5\. `sudo apt install docker-ce` → Docker official repository nunchi install avutundi. Kabatti Docker public GPG key maname configure cheyyali.

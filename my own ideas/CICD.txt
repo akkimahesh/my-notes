@@ -1,0 +1,3 @@
+issue: when frontend and backend pipelines run same! then server getting offline. Because it is small server. How I rectify this issue..?
+
+Solution: Application build on GitHub actions server, after build image store in GitHub actions package. and finally application pull image from GHCR. when we run docker compose up -d --no-build.   

@@ -1,0 +1,253 @@
+
+
+### 📌 Module 02: User & Group Management
+**Hook:** Why you should NEVER share the root password on a production server.
+
+```text
+Imagine giving every employee the master key to your entire building. That’s what giving someone the "root" password on Linux is like!
+
+In real-world DevOps, every developer, engineer, and background service gets their own individual user account with strictly limited permissions.
+
+In Module 02 of our Linux for DevOps series, we break down how user and group management actually works under the hood:
+
+• The difference between /etc/passwd (user list) and /etc/shadow (encrypted passwords)
+• How to create a new user and set up their home folder in one command (`useradd -m`)
+• How to safely grant administrator powers without giving away root (`sudo` & `visudo`)
+• Why the `-a` flag in `usermod -aG` saves you from accidentally wiping someone's existing groups
+• The DevOps Golden Rule: The Principle of Least Privilege
+
+👉 Swipe through the slides / check the attached PDF to master Linux user management!
+
+Question for you: What was the first command you ever ran with `sudo`? Let me know in the comments!
+
+#Linux #DevOps #CloudComputing #SystemAdmin #DevOpsWithMahesh #LinuxCommands #TechBeginner #CodingCommunity
+```
+
+---
+
+### 📌 Module 03: Linux Permissions & Access Control
+**Hook:** What does `chmod 777` actually mean? (And why you must stop using it!)
+
+```text
+We’ve all been there: a script throws a "Permission Denied" error, so we run `chmod 777` and it immediately works!
+
+Problem solved, right? ❌ 
+Actually, `chmod 777` tells the operating system: "Allow anyone in the world to read, edit, and delete this file." In production, that is an open invitation for security disasters.
+
+In Module 03, we simplify Linux permissions so you will never have to guess again:
+
+• The UGO model explained: User (owner), Group, and Others
+• Decoding the octal math: Read (4) + Write (2) + Execute (1) = 7
+• Safe production defaults: Why 644 for files and 755 for directories are industry standards
+• How to change file ownership with `chown user:group filename`
+• Extended ACLs (`setfacl`): How to give custom access to a specific person without changing group ownership
+
+👉 Swipe through the carousel / PDF to save these permission cheat sheets for your next interview!
+
+Have you ever accidentally broken a file or server with `chmod`? Be honest in the comments! 👇
+
+#LinuxPermissions #CyberSecurity #DevOps #SRE #CloudEngineering #DevOpsWithMahesh #SysAdmin #LearnToCode
+```
+
+---
+
+### 📌 Module 04: Process Management & Job Control
+**Hook:** What to do when your server is slow and the CPU hits 100%.
+
+```text
+Your application suddenly freezes. The monitoring dashboard shows 100% CPU usage. What is your next move?
+
+On Linux, everything running on your computer is a "Process" with its own ID (PID). If you know how to inspect and control processes, you can rescue a dying server in under 2 minutes.
+
+In Module 04, we cover everyday process management and background job control:
+
+• How to check what is running right now using `ps aux` and `top` (or `htop`)
+• The difference between `kill -15` (Polite: "Please wrap up and close") and `kill -9` (Force: "Shut down right now!")
+• How to run long commands in the background using `&` so your terminal doesn’t freeze
+• What to do with stopped jobs using `Ctrl + Z`, `jobs`, and `bg`
+• Why every DevOps engineer needs `tmux` to keep sessions alive even after disconnecting from the server
+
+👉 Swipe through to see the live terminal debugging walkthrough!
+
+Which tool do you use more: classic `top` or colorful `htop`? Drop your vote below!
+
+#Linux #DevOps #ServerManagement #Performance #SRE #DevOpsWithMahesh #CloudOps #TerminalShortcuts
+```
+
+---
+
+### 📌 Module 05: Systemd & Service Daemons
+**Hook:** How to make sure your app automatically restarts if it crashes.
+
+```text
+You deployed your Python or Node.js app on a server. It works great!
+Then someone reboots the server at midnight... and your app never comes back up. 😱
+
+This is why Linux uses Systemd. Systemd is the master background manager that starts your applications, monitors their health, and automatically restarts them if they crash.
+
+In Module 05, we show you how to turn any script into a rock-solid background service:
+
+• The essential commands: `systemctl start`, `stop`, `restart`, and `status`
+• What `systemctl enable` actually does (auto-starts your service on server boot)
+• How to write your own custom `.service` unit file in just 10 lines
+• How to view live application logs in real-time with `journalctl -u myapp -f`
+• The DevOps Golden Rule: Never run background services as root — use `User=www-data`!
+
+👉 Swipe through the carousel to see a real production `.service` template you can copy-paste!
+
+What is the first service you usually configure on a new cloud server? Nginx, Docker, or something else?
+
+#Systemd #DevOps #LinuxAdmin #Automation #CloudArchitecture #DevOpsWithMahesh #BackendDeveloper #SysAdmin
+```
+
+---
+
+### 📌 Module 06: Storage, Disk & LVM Management
+**Hook:** "No space left on device" — how to solve the 2 AM disk alert.
+
+```text
+There is one alert every DevOps engineer gets eventually:
+"CRITICAL: Disk usage at 100% on /var".
+
+If a server runs out of disk space, databases stop accepting writes, logs fail, and the whole system freezes. But how do you find what’s hogging the space, and how do you add more without turning off the server?
+
+In Module 06, we demystify Linux storage and Logical Volume Management (LVM):
+
+• The difference between `df -hT` (overall disk health) and `du -sh *` (which folder is guilty)
+• The ghost file mystery: How `lsof +L1` finds deleted files that are still holding disk space!
+• LVM explained in plain English: Physical Volumes (disks) ➔ Volume Groups (storage pools) ➔ Logical Volumes (resizable partitions)
+• How to expand a live filesystem on a running server with ZERO downtime
+• Understanding `/etc/fstab` so your extra hard drives stay mounted after a reboot
+
+👉 Swipe through the PDF / carousel to keep this storage survival guide handy!
+
+Save this post — you’ll definitely need it when disk space hits 99%!
+
+#LinuxStorage #DevOps #Database #CloudInfrastructure #DevOpsWithMahesh #SiteReliabilityEngineering #SysAdmin
+```
+
+---
+
+### 📌 Module 07: DevOps Networking & Ports
+**Hook:** "Error: bind: address already in use: 8080" — Here is how to fix it!
+
+```text
+You try to start your container or web server, and it crashes instantly with:
+`bind: address already in use: 8080`
+
+Who is holding the port? Is the old version of the app still running? Is another service conflicting?
+
+In Module 07, we cover the core networking commands every cloud and DevOps engineer uses daily to debug network issues:
+
+• How to find the exact process occupying a port in 1 second: `sudo lsof -i :8080`
+• How to inspect all listening sockets on your server with `ss -tulpn`
+• How to test if a remote server port is open without sending data: `nc -zv host port`
+• Inspecting HTTP headers and response codes with `curl -Iv`
+• Basic firewall rules with UFW: allowing port 22 (SSH), 80 (HTTP), and 443 (HTTPS)
+
+👉 Swipe through the slides for the step-by-step port conflict debugging guide!
+
+What is your go-to command when networking acts up: `curl`, `ping`, or `traceroute`?
+
+#Networking #DevOps #WebDevelopment #CyberSecurity #DevOpsWithMahesh #CloudEngineer #LinuxTutorial
+```
+
+---
+
+### 📌 Module 08: Text Processing & Log Analysis (Grep, Awk, Sed)
+**Hook:** How to search a 10 GB log file in seconds without opening text editors.
+
+```text
+If you try to open a 10 Gigabyte production log file in VS Code or Notepad, your computer will freeze.
+
+On Linux, real DevOps engineers analyze millions of lines of logs directly from the command line using the "Holy Trinity" of text processing: Grep, Awk, and Sed.
+
+In Module 08, we break them down with simple, practical examples:
+
+• Grep (The Detective): Finds lines matching keywords (`grep -r "ERROR" /var/log/`)
+• Awk (The Column Slicer): Grabs specific columns, counts errors, and calculates totals (`awk '{print $9}'`)
+• Sed (The Automator): Finds and replaces text across files instantly without opening them (`sed -i 's/http/https/g'`)
+• Combining them with pipes (`|`): How to count the top 5 attacking IP addresses in your logs with just one line!
+
+👉 Swipe through the slides to see the live terminal breakdown and command formulas!
+
+Which tool do you use the most: `grep`, `awk`, or `sed`? Let’s hear it in the comments!
+
+#Linux #LogAnalysis #DataEngineering #DevOps #DevOpsWithMahesh #BashScripting #ProductivityHacks
+```
+
+---
+
+### 📌 Module 09: Bash Scripting & Task Automation
+**Hook:** Stop doing repetitive tasks manually — let a Bash script do it for you!
+
+```text
+If you find yourself typing the exact same 5 commands every morning:
+Stop. Automate it.
+
+Bash scripting is the glue that holds cloud infrastructure, CI/CD pipelines, and server deployments together. You don't need to be a software developer to write great automation scripts.
+
+In Module 09, we walk you through building your first production-grade shell script:
+
+• What `#!/bin/bash` (the Shebang) actually tells Linux
+• The magical line every production script must have: `set -euo pipefail` (stops your script immediately if any error happens!)
+• Variables, if/else conditions, and loops explained simply
+• Passing command-line arguments to your scripts (`$1`, `$2`, `$@`)
+• Scheduling your scripts to run automatically while you sleep using `crontab`
+
+👉 Swipe through the carousel / PDF to see the anatomy of a real production deployment script!
+
+What was the first task you ever automated with a script? Share your story below!
+
+#BashScripting #Automation #DevOps #Python #CloudAutomation #DevOpsWithMahesh #LinuxTips #Productivity
+```
+
+---
+
+### 📌 Module 10: Package & Archive Management
+**Hook:** APT vs DNF: How software installation actually works on Linux.
+
+```text
+On Windows or Mac, you download an `.exe` or `.dmg` installer from a website.
+On Linux servers, downloading random installers from the web is dangerous!
+
+Instead, Linux uses Package Managers — secure, centralized software stores verified by cryptographic GPG keys.
+
+In Module 10, we cover package management across the two biggest Linux families: Debian/Ubuntu (`apt`) and RedHat/CentOS/Fedora (`dnf`):
+
+• The difference between `apt update` (refreshing the catalog) and `apt upgrade` (actually installing newer versions)
+• How to add trusted third-party repositories safely using GPG keyrings
+• How to lock a package version with `apt-mark hold` so updates don't break your production database
+• Creating and extracting compressed archives with `tar -czvf` and `tar -xzvf`
+• Keeping your server clean: Removing orphaned dependencies with `apt autoremove`
+
+👉 Swipe through to see the Debian vs RHEL cheatsheet comparison!
+
+Which package ecosystem do you work with more: Ubuntu/Debian (`apt`) or RHEL/CentOS/Amazon Linux (`dnf/yum`)?
+
+#Linux #OpenSource #DevOps #Ubuntu #RedHat #DevOpsWithMahesh #CloudOps #SoftwareEngineering
+```
+
+---
+
+### 📌 Module 11: Security, SSH & Server Hardening
+**Hook:** How to lock down a new cloud server in 15 minutes before bots attack.
+
+```text
+The second you spin up a fresh virtual server on AWS, Azure, or DigitalOcean, automated internet bots start scanning it for weak passwords.
+
+If your server has default settings, it is only a matter of time before it gets breached.
+
+In Module 11 — the final foundational module of our Linux series — we walk through the essential security checklist to harden your server like a pro:
+
+1. Disable Password Logins: Use SSH key pairs (`ssh-keygen` & `ssh-copy-id`) so no one can brute-force your password.
+2. Disable Root SSH: Force engineers to log in with their personal accounts and elevate with `sudo` (`PermitRootLogin no`).
+3. Set Up a Firewall (UFW): Block all incoming traffic by default, only opening port 22 and web ports.
+4. Deploy Fail2ban: Automatically ban any IP address that fails to log in 3 times in a row.
+
+👉 Swipe through the slides for the complete `/etc/ssh/sshd_config` hardening configuration!
+
+Have you already disabled password logins on your cloud servers? Let's discuss in the comments!
+
+#CyberSecurity #ServerHardening #InfoSec #DevOps #CloudSecurity #DevOpsWithMahesh #SSH #SystemAdmin
+```

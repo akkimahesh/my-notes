@@ -1,0 +1,19 @@
+Command          Output directory    Purpose
+	
+dotnet build     /app/build          Compiles the application
+
+dotnet publish   /app/publish        Prepares deployment-ready files
+
+
+
+
+
+	
+
+	
+
+
+	
+
+	
+
