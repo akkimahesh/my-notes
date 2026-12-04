@@ -1,0 +1,2 @@
+ec2 to local pc 100gb free data transfer. It does care about you transfer data from 1ec2 or multiple ec2.
+after exceeds 100gb you have pay 5gb for 0.55$.
