@@ -1,0 +1,15 @@
+sed editor -> streamline editor
+sed command is used edit text without open files.
+sed '1a Hi' users -> add the text after line 1, temporary edit only on screen. for perm use -i option
+1=firstline
+a=after firt line or append
+Hi=msg
+-i=permanent edit
+
+sed '1i Hello' users -> before line 1
+sed '/sbin/d' -> deletes all the lines with text matching sbin/d
+sed '2d' -> delete 2nd line
+
+sed '2s/sbin/SBIN/g' users -> replace sbin with SBIN in 2nd line all occurences
+
+sed 's/sbin/SBIN/g' -> all lines all occurences
