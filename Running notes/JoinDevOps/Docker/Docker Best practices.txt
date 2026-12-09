@@ -1,0 +1,1 @@
+.dockerignore --> you can exclude unwanted files when building the images.
