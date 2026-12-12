@@ -1,0 +1,35 @@
+/bin -> essential user binaries/softwares/commands ls, cp, mv, cat...
+
+/boot -> It caintains files to start Linux OS.
+
+/dev -> devices. everything in Linux is file including keyboard, mouse, disk, USB, etc. These files allow Linux to communicate with hardware.
+
+/etc -> extra configuration. Configurations related to system or user installed packages are here. if you install nginx how should nginx work? that working functionality file there.
+
+/home -> any user related directories are here, /home/<username>
+
+/lib and /lib64 -> all required libraries are here..
+When you execute a Linux command, that command may need certain shared libraries to work.
+If required libraries are missing or incompatible, the command may fail
+
+/media -> removable disks like usb, DVD, etc, are mounted here automatically in desktop environments
+
+/mnt -> used to mount extra disks in linux server are here for temp purpose
+like adding extra EBS here 
+
+/opt -> optional. when you installed a software manually you do it here. /opt/roboshop, /opt/tomcat, /opt/jobss etc.
+
+/proc -> processor information, /proc/cpuinfo, /proc/meminfo. running process info is here related to kernel
+
+/root -> root user home directory, root user related directories stored here.
+
+/run -> running process information 
+
+/sbin -> essential root user binaries/softwares/commands
+
+/srv -> service, data related to system like HTML directory, NFS directory, etc.
+/swap -> virutal RAM. swap usage is more means system is under stress
+/sys -> kernel sub systems
+/tmp -> temporary directory in linux
+/usr -> user related commands and libs are here
+/var -> variable files, continously growing files are here

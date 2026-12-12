@@ -2,3 +2,6 @@
 2. if backend not connected to db or db not have proper schemas then also frontend issues.
 3. some times server getting too much load while uploading files.
 4. while docker compose up -d --build in frontend. some it doesn't takes .env file because it ignores in .dockerignore
+5. ls -la /etc/nginx/sites-available/ /etc/nginx/sites-enabled/ sometimes previous application configuration files is there check this before testing the new application.
+6. 502 bad gatway--> no port configuration in Dockercompose file.
+ 
